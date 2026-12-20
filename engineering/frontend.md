@@ -31,3 +31,17 @@
 - **规则**：验收时要求附 1440px 和 390px 两种宽度的截图。
 - **为什么**：老板很可能在手机上看飞书卡片里的链接。
 - 来源：market-sim · 2026-12-20
+
+### 网格列写 `minmax(0, 1fr)`，不要只写 `1fr`
+- **规则**：
+  - CSS 网格的列写 `grid-template-columns: minmax(0, 1fr)`
+  - 弹性布局里会被压缩的子元素加 `min-width: 0`
+  - 表格外面包一层 `overflow-x: auto` 的容器
+  - 再用自动化测试检查手机宽度下 `scrollWidth <= clientWidth`
+- **为什么**：`1fr` 的最小宽度等于内容宽度，一段长文字或一张宽表格就能把整页撑宽，手机上出现横向滚动条。F2 第一版在 390px 下就是这样溢出的；写进规格并加上测试后，第二版一次就做对了。
+- 来源：market-sim · 2026-12-20
+
+### Vitest 和 Playwright 放在同一个项目时，让 Vitest 排除 `e2e/`
+- **规则**：在 `vite.config.ts` 里写 `test: { exclude: [...configDefaults.exclude, 'e2e/**'] }`。
+- **为什么**：Vitest 默认会运行所有 `*.spec.ts` 文件，包括 Playwright 的端到端测试，然后报错。
+- 来源：market-sim · 2026-12-20
